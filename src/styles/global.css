@@ -1,0 +1,69 @@
+* {
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+}
+
+body {
+  background-color: orange;
+}
+
+/* =========================================
+ * == NAVIGATION
+ * ========================================= */
+.menu {
+  background-color: #0d0950;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 5px 10px;
+}
+
+.menu-item {
+  width: 100%;
+  display: none;
+  margin: 0;
+}
+
+.menu-item a {
+  display: block;
+  text-align: center;
+  padding: 10px 0;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #0d0950;
+}
+
+.menu-item a:hover,
+.menu-item a:focus{
+  background-color: #ff9776;
+}
+
+:has(.menu[aria-expanded="true"]) .menu-item {
+  display: unset;
+}
+
+@media screen and (min-width: 636px) {
+  .menu-item {
+    margin-left: 5em;
+    display: block;
+    position: static;
+    width: auto;
+    background: none;
+  }
+
+  .menu-item a {
+    display: inline-block;
+    padding: 15px 20px;
+  }
+
+  .menu {
+    display: none;
+  }
+}
