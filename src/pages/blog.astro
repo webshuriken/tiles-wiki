@@ -1,8 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import BlogPost from '../components/BlogPost.astro';
+
+const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
 const pageTitle = "Blog";
 ---
 
 <Layout pageTitle={pageTitle}>
   <p>We have guides of how to that will answer your questions.</p>
+  <ul>
+    {allPosts.map((post: any) => 
+      <BlogPost url={post.url} title={post.frontmatter.title} />
+    )}
+  </ul>
 </Layout>

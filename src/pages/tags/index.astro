@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Tags";
+const allPosts = Object.values(import.meta.glob('../posts/*.md', { eager: true }));
+const tags = [...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat())];
+---
+
+<Layout pageTitle={title}>
+    {tags.map((tag) => <li><a href={`/tags/${tag}`}>{tag}</a></li>)}
+</Layout>
