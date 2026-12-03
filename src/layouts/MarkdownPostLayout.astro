@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro'
+const { frontmatter } = Astro.props;
+---
+
+<Layout pageTitle={frontmatter.title}>
+    <p><em>{frontmatter.description}</em></p>
+    <p>Published on {frontmatter.pubDate.toString()}</p>
+    <p>Written by {frontmatter.author}</p>
+    <slot />
+</Layout>

@@ -1,3 +1,11 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const { pageTitle } = Astro.props;
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,18 +14,35 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
-		<slot />
+		<Header />
+		<main>
+			<h1>{pageTitle}</h1>
+			<slot />
+		</main>
+		<Footer />
+		<script>
+			import "../scripts/menu.js";
+		</script>
 	</body>
-</html>
+  <!--
+         _____________             ____________________________________________________
+      /\\             /                                                              \\|
+     /  \\           /                                                                \|
+    /    \\         /                                                                  |
+   /      \\______ / __          __  _        _____ _                _ _                     
+  /       //      /  \ \        / / | |      / ____| |              (_) |             
+ /       //      /    \ \  /\  / /__| |__   | (___ | |__  _   _ _ __ _| | _____ _ __  
+/       / ------       \ \/  \/ / _ \ '_ \   \___ \| '_ \| | | | '__| | |/ / _ \ '_ \ 
+\       \ ------        \  /\  /  __/ |_) |  ____) | | | | |_| | |  | |   <  __/ | | |
+ \       \\      \       \/  \/ \___|_.__/  |_____/|_| |_|\__,_|_|  |_|_|\_\___|_| |_|
+  \       \\______\         
+   \      //       \     2007/20xx "New ideas are ready to be devoured and redefined"            
+    \    //         \                  
+     \  //           \             https://carlosealford.com/                         /|
+      \//_____________\            __________________________________________________//|
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+  -->
+</html>
